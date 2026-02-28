@@ -1,3 +1,20 @@
-#SPDX-License-Identifier: MIT-0
 ---
-# tasks file for .
+- name: Install nginx and git
+  ansible.builtin.yum:
+    name:
+      - nginx
+      - git
+    state: present
+
+- name: Clone lighthouse
+  ansible.builtin.git:
+    repo: "{{ lighthouse_repo }}"
+    dest: "{{ lighthouse_path }}"
+    version: master
+  notify: Restart nginx
+
+- name: Copy nginx config
+  ansible.builtin.template:
+    src: lighthouse.conf.j2
+    dest: /etc/nginx/conf.d/lighthouse.conf
+  notify: Restart nginx
