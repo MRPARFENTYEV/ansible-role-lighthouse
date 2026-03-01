@@ -1,3 +1,5 @@
 ---
-lighthouse_repo: "https://github.com/VKCOM/lighthouse.git"
-lighthouse_path: "/var/www/lighthouse"
+lighthouse_version: "latest"
+lighthouse_download_url: "https://github.com/VKCOM/lighthouse/archive/refs/heads/master.zip"
+lighthouse_root_dir: "/var/www/lighthouse"
+nginx_user: "nginx"
